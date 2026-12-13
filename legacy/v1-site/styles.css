@@ -1,0 +1,52 @@
+/* v1 (ДО оптимизации): полный несабсет-woff2, без font-display swap. */
+@font-face {
+  font-family: "Bukshering";
+  src: url("./fonts/DejaVuSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  /* font-display не задан → браузер скрывает текст до загрузки шрифта (FOIT) */
+}
+@font-face {
+  font-family: "Bukshering";
+  src: url("./fonts/DejaVuSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  --bg:#f5f5f0; --surface:#fff; --accent:#b6cf57; --accent-dark:#7a8f24;
+  --text:#2f3a1c; --muted:#6d745e; --line:#dce3c0; --danger:#d54848;
+  --shadow:0 8px 20px rgba(0,0,0,.08);
+  --font-body:"Bukshering","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:0 auto}
+.site-header{background:var(--accent);border-bottom:2px solid #a2bc42;position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.75rem;font-weight:800}
+.brand img{width:42px;height:42px;object-fit:contain}
+.top-nav{display:flex;gap:8px;margin-left:auto}
+.top-nav a,.btn,button,.pill{border:2px solid var(--accent-dark);background:#f0f5d8;color:var(--text);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.search-wrap{display:flex;align-items:center;gap:8px}
+.catalog-hero img{width:100%;height:clamp(220px,36vw,460px);object-fit:cover;display:block}
+.catalog-video{max-width:880px;margin:32px auto;padding:0 12px}
+.catalog-video video{width:100%;border-radius:12px;box-shadow:var(--shadow);background:#000;display:block}
+.section-title{font-size:2rem;margin:0 0 18px}
+.page-grid{display:grid;grid-template-columns:290px 1fr;gap:20px;padding:28px 0 46px}
+.panel{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:16px}
+.filter-group{margin-bottom:20px}
+.filter-group h4{margin:0 0 10px}
+.checkbox-row,.radio-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.books-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.book-card{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:8px;position:relative}
+/* ДО: фиксированная height без aspect-ratio → место не резервируется корректно, CLS > 0 */
+.book-card img{width:100%;height:300px;object-fit:cover;border-radius:8px;background:#ecefe0}
+.book-card h3{margin:0;font-size:1.06rem;min-height:2.8em;line-height:1.4}
+.book-card p{margin:0;color:#5c6450}
+.site-footer{background:#d6e985;border-top:2px solid #c2d676;margin-top:auto;padding:30px 0 26px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.socials{display:flex;gap:10px}
+.socials a{background:#f1f6db;border:2px solid #9ab13f;border-radius:8px;padding:7px 10px}
+@media(max-width:950px){.page-grid{grid-template-columns:1fr}.search-wrap{width:100%;margin-top:8px;margin-left:0}.header-inner{flex-wrap:wrap}}

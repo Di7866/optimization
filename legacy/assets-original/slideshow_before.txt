@@ -1,0 +1,13 @@
+file '/tmp/ovp_extract/овп/dune.jpg'
+duration 1
+file '/tmp/ovp_extract/овп/Master.png'
+duration 1
+file '/tmp/ovp_extract/овп/451.jpg'
+duration 1
+file '/tmp/ovp_extract/овп/witcher.jpg'
+duration 1
+file '/tmp/ovp_extract/овп/holms.jpg'
+duration 1
+file '/tmp/ovp_extract/овп/london.jpg'
+duration 1
+file '/tmp/ovp_extract/овп/dune.jpg /tmp/ovp_extract/овп/Master.png /tmp/ovp_extract/овп/451.jpg /tmp/ovp_extract/овп/witcher.jpg /tmp/ovp_extract/овп/holms.jpg /tmp/ovp_extract/овп/london.jpg'

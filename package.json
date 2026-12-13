@@ -1,0 +1,18 @@
+{
+  "name": "bookshare-ovp",
+  "version": "2.0.0",
+  "description": "Букшеринг — учебный сайт для лабораторной работы 5 (оптимизация изображений, видео и веб-шрифтов)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "keywords": ["bookshare", "lab5", "web-performance", "webp", "woff2"],
+  "license": "MIT"
+}

@@ -1,0 +1,304 @@
+/* ===== Веб-шрифт (WOFF2, сабсет, лаб. 5) ===== */
+/* Подключается через @font-face; оставлены начертания Regular и Bold,
+   которые реально использует интерфейс. font-display: swap + резервный
+   системный шрифт → русский текст виден сразу, до загрузки шрифта. */
+@font-face {
+  font-family: "Bukshering";
+  src: url("./fonts/Bukshering-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bukshering";
+  src: url("./fonts/Bukshering-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f5f5f0;
+  --surface: #ffffff;
+  --accent: #b6cf57;
+  --accent-dark: #7a8f24;
+  --text: #2f3a1c;
+  --muted: #6d745e;
+  --line: #dce3c0;
+  --danger: #d54848;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  /* Резервный шрифт на случай, если Bukshering ещё не загрузился (font-display: swap) */
+  --font-body: "Bukshering", "Segoe UI", Tahoma, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { width: min(1120px, 92%); margin: 0 auto; }
+
+.site-header {
+  background: var(--accent);
+  border-bottom: 2px solid #a2bc42;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.brand img { width: 42px; height: 42px; object-fit: contain; }
+.top-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.top-nav a, .btn, button, .pill {
+  border: 2px solid var(--accent-dark);
+  background: #f0f5d8;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-family: inherit;
+}
+.top-nav a:hover, .btn:hover, button:hover {
+  transform: translateY(-1px);
+  background: #e7efc0;
+}
+.search-wrap { display: flex; align-items: center; gap: 8px; }
+.search-wrap input, input, select, textarea {
+  border: 2px solid #a6b84d;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 0.98rem;
+  color: #28320f;
+  font-family: inherit;
+}
+
+/* ===== Hero на странице каталога (основное изображение, LCP) ===== */
+.catalog-hero { position: relative; }
+.catalog-hero img {
+  width: 100%;
+  height: clamp(220px, 36vw, 460px);
+  object-fit: cover;
+  display: block;
+}
+.catalog-hero .hero-text {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 18px 24px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.55));
+  color: #fff;
+}
+.catalog-hero .hero-text h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+.catalog-hero .hero-text p { margin: 6px 0 0; color: #eef; max-width: 620px; }
+
+/* Промо-видео на странице каталога */
+.catalog-video {
+  max-width: 880px;
+  margin: 32px auto;
+  padding: 0 12px;
+}
+.catalog-video video {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  background: #000;
+  display: block;
+}
+
+/* Счётчик обменов (главная) */
+.exchange-counter {
+  margin: 28px 0 40px;
+  background: #e0ed9c;
+  border-top: 2px solid #c8d97a;
+  border-bottom: 2px solid #c8d97a;
+}
+.counter-card { text-align: center; padding: 32px 12px; }
+.counter-number { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+
+.section-title { font-size: 2rem; margin: 0 0 18px; }
+.slider-wrap { position: relative; margin-bottom: 48px; }
+.slider {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 16px;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.slider::-webkit-scrollbar { display: none; }
+
+.book-card {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  min-width: 200px;
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.book-card img {
+  width: 100%;
+  /* aspect-ratio + width/height резервируют место до загрузки (CLS → 0) */
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ecefe0;
+}
+.book-card h3 { margin: 0; font-size: 1.06rem; min-height: 2.8em; line-height: 1.4; }
+.book-card p { margin: 0; color: #5c6450; }
+.book-meta { position: absolute; top: 16px; right: 16px; z-index: 2; }
+.fav-btn {
+  border: none;
+  background: #f4f4f4;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+.fav-btn.active { background: #ffe2e2; color: var(--danger); }
+.slider-controls { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+
+.site-footer {
+  background: #d6e985;
+  border-top: 2px solid #c2d676;
+  margin-top: auto;
+  padding: 30px 0 26px;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.socials { display: flex; gap: 10px; }
+.socials a {
+  background: #f1f6db;
+  border: 2px solid #9ab13f;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 20px;
+  padding: 28px 0 46px;
+}
+.panel { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 16px; }
+.filter-group { margin-bottom: 20px; }
+.filter-group h4 { margin: 0 0 10px; }
+.checkbox-row, .radio-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+
+.books-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.book-details-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 260px;
+  gap: 20px;
+  padding: 28px 0;
+}
+.main-cover { width: 100%; border-radius: 10px; transition: transform 0.3s ease; }
+.zoom-box { overflow: hidden; border-radius: 10px; }
+.zoom-box:hover .main-cover { transform: scale(1.17); }
+.thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.thumbs img { width: 90px; height: 60px; object-fit: cover; border-radius: 6px; }
+.owner { display: flex; align-items: center; gap: 10px; }
+.owner img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.actions-panel { display: flex; flex-direction: column; gap: 12px; }
+.actions-panel h3 { margin: 0 0 2px; }
+.actions-panel .owner { width: 100%; }
+.actions-panel .owner p { margin: 4px 0 0; }
+.actions-panel .btn { width: 100%; text-align: center; white-space: normal; }
+.action-favorite-btn.active { background: #ffe2e2; color: var(--danger); border-color: #cc5f5f; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 30;
+}
+.modal.open { display: flex; }
+.modal-content { width: min(520px, 92%); background: #fff; border-radius: 12px; padding: 18px; }
+
+.form-page { max-width: 760px; margin: 28px auto 38px; }
+.field { display: grid; gap: 8px; margin-bottom: 14px; }
+.dropzone {
+  border: 2px dashed #94a83a;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  background: #f8fbe9;
+}
+.preview { margin-top: 10px; width: 120px; height: 160px; object-fit: cover; border-radius: 8px; display: none; }
+
+.messages-layout { padding: 24px 0 46px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button.active { background: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.chat { display: grid; grid-template-columns: 240px 1fr; gap: 14px; }
+.dialog-item { display: block; width: 100%; text-align: left; margin-bottom: 8px; }
+.dialog-item.active { background: #dbe998; }
+.chat-window {
+  background: #fcfcf8;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.messages-list { display: grid; gap: 8px; max-height: 260px; overflow: auto; }
+.msg { border-radius: 8px; padding: 8px; max-width: 82%; }
+.msg.them { background: #ecf2ce; }
+.msg.me { background: #daf3db; margin-left: auto; }
+.chat-input { display: flex; gap: 8px; margin-top: 10px; }
+
+.state-loading { padding: 40px 12px; text-align: center; color: var(--muted); }
+.state-empty { padding: 40px 12px; text-align: center; color: var(--muted); }
+
+@media (max-width: 950px) {
+  .hero-grid, .page-grid, .book-details-layout, .chat { grid-template-columns: 1fr; }
+  .search-wrap { width: 100%; margin-top: 8px; margin-left: 0; }
+  .header-inner { flex-wrap: wrap; }
+}

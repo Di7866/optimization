@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Букшеринг — Каталог</title>
+    <!-- Предзагрузка веб-шрифта, чтобы он не блокировал отрисовку -->
+    <link rel="preload" href="./fonts/Bukshering-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/Bukshering-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./images/misc/logo-84.webp" width="42" height="42" alt="Логотип Букшеринг" />
+          <span>БУКШЕРИНГ</span>
+        </a>
+        <nav class="top-nav">
+          <a href="./add-book.html">Добавить книгу</a>
+          <a href="./messages.html">Личный кабинет</a>
+        </nav>
+        <div class="search-wrap">
+          <span class="pill">Избранное: <b data-favorites-count>0</b></span>
+          <a class="pill" href="./messages.html">Войти</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основное изображение на первом экране (LCP-элемент).
+         Загружается сразу (eager) с fetchpriority="high".
+         srcset + sizes → браузер сам выбирает ширину под экран.
+         width/height резервируют место до загрузки (CLS ≈ 0). -->
+    <section class="catalog-hero">
+      <img
+        src="./images/hero/hero-1600.webp"
+        srcset="./images/hero/hero-800.webp 800w, ./images/hero/hero-1600.webp 1600w"
+        sizes="100vw"
+        width="1600" height="600"
+        alt="Букшеринг — обмен книгами в твоём городе"
+        fetchpriority="high"
+        decoding="async" />
+      <div class="hero-text">
+        <h1>Каталог книг для обмена</h1>
+        <p>Выбирайте книги из библиотеки соседей. Все обложки оптимизированы в WebP и подгружаются по мере прокрутки.</p>
+      </div>
+    </section>
+
+    <main class="container page-grid">
+      <aside class="panel">
+        <h2>Фильтры</h2>
+        <div class="filter-group">
+          <h4>Жанры</h4>
+          <label class="checkbox-row"><input type="checkbox" value="Фэнтези" data-filter-genre />Фэнтези</label>
+          <label class="checkbox-row"><input type="checkbox" value="Классика" data-filter-genre />Классика</label>
+          <label class="checkbox-row"><input type="checkbox" value="Роман" data-filter-genre />Роман</label>
+          <label class="checkbox-row"><input type="checkbox" value="Детектив" data-filter-genre />Детектив</label>
+        </div>
+        <div class="filter-group">
+          <h4>Язык</h4>
+          <label class="radio-row"><input type="radio" name="lang" value="all" checked data-filter-lang />Любой</label>
+          <label class="radio-row"><input type="radio" name="lang" value="Русский" data-filter-lang />Русский</label>
+          <label class="radio-row"><input type="radio" name="lang" value="English" data-filter-lang />English</label>
+        </div>
+        <div class="filter-group">
+          <h4>Состояние</h4>
+          <select data-filter-condition>
+            <option value="all">Любое</option>
+            <option value="Как новая">Как новая</option>
+            <option value="Хорошее">Хорошее</option>
+            <option value="Видавшая виды">Видавшая виды</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="field">
+          <label for="search">Поиск по автору или названию</label>
+          <input id="search" type="search" placeholder="Например, Дюна или Лондон" data-live-search />
+        </div>
+
+        <!-- Список записей. Данные получаются из БД через API (GET /api/books).
+             Часть карточек оказывается ниже первого экрана → их изображения
+             получают loading="lazy" и подгружаются при прокрутке. -->
+        <div class="books-grid" data-library-list>
+          <p class="state-loading">Загрузка каталога из базы данных…</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Короткое промо-видео с управлением.
+         preload="none" → видеофайл НЕ запрашивается до нажатия «Воспроизвести».
+         poster → на месте видео сразу показывается кадр-заставка.
+         autoplay отключён. -->
+    <section class="catalog-video">
+      <video
+        controls
+        preload="none"
+        poster="./video/poster.webp"
+        width="880" height="495"
+        aria-label="Промо-ролик Букшеринг">
+        <source src="./video/promo.mp4" type="video/mp4" />
+        Ваш браузер не поддерживает встроенное видео.
+      </video>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 8px; font-weight: 700">контакты</p>
+          <div class="socials">
+            <a href="#">MAX</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+        <a href="#">Правила сообщества</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+    <script src="./library.js"></script>
+  </body>
+</html>

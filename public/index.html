@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Букшеринг — Главная</title>
+    <link rel="preload" href="./fonts/Bukshering-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./images/misc/logo-84.webp" width="42" height="42" alt="Логотип Букшеринг" />
+          <span>БУКШЕРИНГ</span>
+        </a>
+        <nav class="top-nav">
+          <a href="./library.html">Каталог</a>
+          <a href="./add-book.html">Добавить книгу</a>
+        </nav>
+        <div class="search-wrap">
+          <input type="search" placeholder="Поиск" />
+          <a class="pill" href="./messages.html">Войти</a>
+          <span class="pill">Избранное: <b data-favorites-count>0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="catalog-hero">
+      <img
+        src="./images/hero/hero-1600.webp"
+        srcset="./images/hero/hero-800.webp 800w, ./images/hero/hero-1600.webp 1600w"
+        sizes="100vw"
+        width="1600" height="600"
+        alt="Дай книге вторую жизнь — обмен книгами в твоём городе"
+        fetchpriority="high"
+        decoding="async" />
+      <div class="hero-text">
+        <h1>Дай книге вторую жизнь</h1>
+        <p>Обменивайтесь книгами в своём городе, находите редкие издания и делитесь любимыми историями с соседями.</p>
+      </div>
+    </section>
+
+    <section class="exchange-counter">
+      <div class="container counter-card">
+        <div class="counter-number" data-counter-target="1067">0 книг обменяно</div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Новинки</h2>
+      <div class="slider-wrap">
+        <div class="slider" data-slider>
+          <p class="state-loading">Загрузка новинок…</p>
+        </div>
+        <div class="slider-controls">
+          <button data-slider-prev type="button">◀</button>
+          <button data-slider-next type="button">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 8px; font-weight: 700">контакты</p>
+          <div class="socials">
+            <a href="#">MAX</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+        <a href="#">Правила сообщества</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+    <script src="./home.js"></script>
+  </body>
+</html>

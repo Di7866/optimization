@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Букшеринг — Кабинет и сообщения</title>
+    <link rel="preload" href="./fonts/Bukshering-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./images/misc/logo-84.webp" width="42" height="42" alt="Логотип Букшеринг" />
+          <span>БУКШЕРИНГ</span>
+        </a>
+        <nav class="top-nav">
+          <a href="./library.html">Каталог</a>
+          <a href="./add-book.html">Добавить книгу</a>
+        </nav>
+        <div class="search-wrap">
+          <span class="pill">Избранное: <b data-favorites-count>0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container messages-layout">
+      <div class="tabs">
+        <button class="active" data-tab-btn="my-books" type="button">Мои книги</button>
+        <button data-tab-btn="reading" type="button">Я читаю</button>
+        <button data-tab-btn="messages" type="button">Сообщения</button>
+      </div>
+
+      <section class="panel tab-content active" data-tab-content="my-books">
+        <h2>Мои книги</h2>
+        <div class="books-grid" data-my-books>
+          <p class="state-loading">Загрузка ваших книг…</p>
+        </div>
+      </section>
+
+      <section class="panel tab-content" data-tab-content="reading">
+        <h2>Я читаю</h2>
+        <p>Список книг, которые вы забронировали для обмена.</p>
+      </section>
+
+      <section class="panel tab-content" data-tab-content="messages">
+        <h2>Сообщения</h2>
+        <div class="chat">
+          <aside>
+            <button class="dialog-item active" data-dialog="anna" type="button">Анна П.</button>
+            <button class="dialog-item" data-dialog="oleg" type="button">Олег В.</button>
+            <button class="dialog-item" data-dialog="ira" type="button">Ирина К.</button>
+          </aside>
+          <div class="chat-window">
+            <div class="messages-list" id="messagesList"></div>
+            <div class="chat-input">
+              <input id="chatInput" placeholder="Введите сообщение..." />
+              <button id="sendMessage" type="button">Отправить</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top: 14px">
+        <h3>Настройки профиля</h3>
+        <div class="field">
+          <label for="city">Город</label>
+          <input id="city" placeholder="Например, Москва" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 8px; font-weight: 700">контакты</p>
+          <div class="socials">
+            <a href="#">MAX</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+        <a href="#">Правила сообщества</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+    <script src="./messages.js"></script>
+  </body>
+</html>

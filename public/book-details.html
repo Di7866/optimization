@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Букшеринг — Книга</title>
+    <link rel="preload" href="./fonts/Bukshering-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./images/misc/logo-84.webp" width="42" height="42" alt="Логотип Букшеринг" />
+          <span>БУКШЕРИНГ</span>
+        </a>
+        <nav class="top-nav">
+          <a href="./library.html">Каталог</a>
+          <a href="./add-book.html">Добавить книгу</a>
+          <a href="./messages.html">Кабинет</a>
+        </nav>
+        <div class="search-wrap">
+          <span class="pill">Избранное: <b data-favorites-count>0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container book-details-layout">
+      <!-- Заполняется из API: GET /api/books/:id -->
+      <section class="panel" data-detail-cover>
+        <p class="state-loading">Загрузка карточки книги…</p>
+      </section>
+      <section class="panel" data-detail-info>
+      </section>
+      <aside class="panel actions-panel" data-detail-actions></aside>
+    </main>
+
+    <div class="modal" id="exchangeModal">
+      <div class="modal-content">
+        <h3>Подтверждение обмена</h3>
+        <p>Подтверждаю, что передаю книгу бережно, соблюдаю договорённости о времени и месте встречи и придерживаюсь правил сообщества.</p>
+        <div style="display: flex; gap: 8px; justify-content: flex-end">
+          <button id="closeModal" type="button">Отмена</button>
+          <button id="confirmModal" type="button">Подтвердить</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 8px; font-weight: 700">контакты</p>
+          <div class="socials">
+            <a href="#">MAX</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+        <a href="#">Правила сообщества</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+    <script src="./book-details.js"></script>
+  </body>
+</html>

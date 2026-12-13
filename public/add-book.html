@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Букшеринг — Добавить книгу</title>
+    <link rel="preload" href="./fonts/Bukshering-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./images/misc/logo-84.webp" width="42" height="42" alt="Логотип Букшеринг" />
+          <span>БУКШЕРИНГ</span>
+        </a>
+        <nav class="top-nav">
+          <a href="./library.html">Каталог</a>
+          <a href="./messages.html">Кабинет</a>
+        </nav>
+        <div class="search-wrap">
+          <span class="pill">Избранное: <b data-favorites-count>0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container form-page panel">
+      <h1>Поделиться книгой</h1>
+      <form id="addBookForm">
+        <div class="field">
+          <label for="title">Название</label>
+          <input id="title" name="title" required />
+        </div>
+        <div class="field">
+          <label for="author">Автор</label>
+          <input id="author" name="author" required />
+        </div>
+        <div class="field">
+          <label for="genre">Жанр</label>
+          <select id="genre" name="genre" required>
+            <option value="Роман">Роман</option>
+            <option value="Фэнтези">Фэнтези</option>
+            <option value="Классика">Классика</option>
+            <option value="Детектив">Детектив</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="year">Год издания</label>
+          <input id="year" name="year" type="number" value="2024" />
+        </div>
+        <div class="field">
+          <label for="lang">Язык</label>
+          <select id="lang" name="lang">
+            <option value="Русский">Русский</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="condition">Состояние</label>
+          <select id="condition" name="condition">
+            <option value="Как новая">Как новая</option>
+            <option value="Хорошее" selected>Хорошее</option>
+            <option value="Видавшая виды">Видавшая виды</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="description">Описание</label>
+          <textarea id="description" name="description" rows="5"></textarea>
+        </div>
+        <button class="btn" type="submit">Опубликовать</button>
+        <p id="formResult" class="state-empty" style="display:none"></p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p style="margin: 0 0 8px; font-weight: 700">контакты</p>
+          <div class="socials">
+            <a href="#">MAX</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+        <a href="#">Правила сообщества</a>
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+    <script src="./add-book.js"></script>
+  </body>
+</html>
